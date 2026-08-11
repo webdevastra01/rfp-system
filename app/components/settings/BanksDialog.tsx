@@ -58,10 +58,14 @@ export default function BanksDialog({
     setBanks(initialBanks);
   }, [initialBanks]);
 
-  const filteredBanks = banks.filter(
-    (b) =>
-      b.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      b.bank_id.includes(searchQuery),
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredBanks = (banks ?? []).filter((b) =>
+    [b.name, b.bank_id].some((field) =>
+      String(field ?? "")
+        .toLowerCase()
+        .includes(query),
+    ),
   );
 
   const updateBanks = (newBanks: Bank[]) => {

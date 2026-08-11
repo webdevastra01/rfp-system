@@ -58,10 +58,14 @@ export default function UnitsDialog({
     setUnits(initialUnits);
   }, [initialUnits]);
 
-  const filteredUnits = units.filter(
-    (u) =>
-      u.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      u.unit_id.includes(searchQuery),
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredUnits = (units ?? []).filter((u) =>
+    [u.name, u.unit_id].some((field) =>
+      String(field ?? "")
+        .toLowerCase()
+        .includes(query),
+    ),
   );
 
   const updateUnits = (newUnits: Unit[]) => {

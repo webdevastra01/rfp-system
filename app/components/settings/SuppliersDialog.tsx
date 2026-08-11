@@ -64,13 +64,14 @@ export default function SuppliersDialog({
     payment_terms: "",
   });
 
-  const filteredVendors = vendors.filter(
-    (v) =>
-      v.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (v.contact_person ?? "")
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredVendors = (vendors ?? []).filter((v) =>
+    [v.name, v.vendor_id, v.contact_person].some((field) =>
+      String(field ?? "")
         .toLowerCase()
-        .includes(searchQuery.toLowerCase()) ||
-      v.vendor_id.includes(searchQuery),
+        .includes(query),
+    ),
   );
 
   const updateVendors = (newVendors: Vendor[]) => {

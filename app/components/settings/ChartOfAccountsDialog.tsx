@@ -73,11 +73,14 @@ export default function ChartOfAccountsDialog({
     name: "",
   });
 
-  const filteredAccounts = accounts.filter(
-    (a) =>
-      a.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      a.account_id.includes(searchQuery) ||
-      a.account_type.toLowerCase().includes(searchQuery.toLowerCase()),
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredAccounts = (accounts ?? []).filter((a) =>
+    [a.name, a.account_id, a.account_type].some((field) =>
+      String(field ?? "")
+        .toLowerCase()
+        .includes(query),
+    ),
   );
 
   const updateAccounts = (newAccounts: Account[]) => {

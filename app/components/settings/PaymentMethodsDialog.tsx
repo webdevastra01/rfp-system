@@ -67,10 +67,14 @@ export default function PaymentMethodsDialog({
     name: "",
   });
 
-  const filteredMethods = paymentMethods.filter(
-    (m) =>
-      m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      m.payment_method_id.includes(searchQuery),
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredMethods = (paymentMethods ?? []).filter((m) =>
+    [m.name, m.payment_method_id].some((field) =>
+      String(field ?? "")
+        .toLowerCase()
+        .includes(query),
+    ),
   );
 
   const updatePaymentMethods = (

@@ -58,10 +58,14 @@ export default function TypesDialog({
     setTypes(initialTypes);
   }, [initialTypes]);
 
-  const filteredTypes = types.filter(
-    (t) =>
-      t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.type_id.includes(searchQuery),
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredTypes = (types ?? []).filter((t) =>
+    [t.name, t.type_id].some((field) =>
+      String(field ?? "")
+        .toLowerCase()
+        .includes(query),
+    ),
   );
 
   const updateTypes = (newTypes: Type[]) => {

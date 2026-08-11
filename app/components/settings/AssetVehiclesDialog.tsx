@@ -65,12 +65,15 @@ export default function AssetVehiclesDialog({
     owners_last_name: "",
   });
 
-  const filteredVehicles = vehicles.filter(
-    (v) =>
-      v.plate_number.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.car_type.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.owners_first_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.owners_last_name.toLowerCase().includes(searchQuery.toLowerCase()),
+  const query = (searchQuery ?? "").toString().toLowerCase();
+
+  const filteredVehicles = (vehicles ?? []).filter((v) =>
+    [v.plate_number, v.car_type, v.owners_first_name, v.owners_last_name].some(
+      (field) =>
+        String(field ?? "")
+          .toLowerCase()
+          .includes(query),
+    ),
   );
 
   const updateVehicles = (newVehicles: Vehicle[]) => {
